@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern, minimalist digital clock application">
+    <meta name="author" content="Digital Clock App">
+    <title>Digital Clock</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .clock-container {
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .time {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 576px) {
+            .time {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="clock-container">
+            <div id="clock" class="time">
+                00:00:00
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Main clock function to update time
+        function updateClock() {
+            try {
+                const now = new Date();
+                
+                // Format hours, minutes, and seconds with leading zeros
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                
+                // Combine time components
+                const timeString = `${hours}:${minutes}:${seconds}`;
+                
+                // Update the clock display
+                document.getElementById('clock').textContent = timeString;
+            } catch (error) {
+                console.error('Error updating clock:', error);
+                document.getElementById('clock').textContent = 'Error';
+            }
+        }
+
+        // Initialize clock
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update immediately on load
+            updateClock();
+            
+            // Update every second
+            setInterval(updateClock, 1000);
+        });
+    </script>
+</body>
+</html>
